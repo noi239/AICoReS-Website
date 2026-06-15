@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AICoReS - AI Counselor Recommendation System</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        /* Global & Reset Styles */
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background-color: #e3ede7; 
+            margin: 0; 
+            padding: 0; 
+            display: flex;
+            flex-direction: column; 
+            min-height: 100vh; 
+            color: #1b2e24; 
+        }
+        
+        /* Navbar Layout */
+        .navbar { 
+            background-color: #ffffff; 
+            padding: 15px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(30, 61, 47, 0.05); 
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px; 
+        }
+
+        .brand-logo-img {
+            height: 40px; 
+            width: auto;  
+            border-radius: 4px; 
+        }
+        
+        .brand-text { 
+            font-size: 22px; 
+            font-weight: bold; 
+            color: #1e3d2f; 
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px; 
+        }
+
+        .nav-links a { 
+            color: #4a6154; 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 5px 0; 
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent; 
+        }
+        
+        .nav-links a:hover, .nav-links a.active { 
+            color: #1e3d2f; 
+            border-bottom: 2px solid #27ae60; 
+        }
+
+        /* Hero Section (Slogan & Butang Utama) */
+        .hero-container {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f6f3 100%);
+            padding: 60px 40px;
+            text-align: center;
+            border-bottom: 1px solid #d2e0d7;
+            box-shadow: 0 4px 15px rgba(30, 61, 47, 0.02);
+        }
+
+        .hero-container h1 {
+            font-size: 46px;
+            color: #1e3d2f;
+            margin: 0 auto 15px auto;
+            max-width: 800px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero-container p {
+            font-size: 18px;
+            color: #4a6154;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            line-height: 1.5;
+        }
+
+        .cta-btn {
+            background-color: #27ae60;
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+            display: inline-block;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .cta-btn:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+        }
+
+        /* Main Wrapper */
+        .main-content { 
+            flex: 1; 
+            padding: 50px 20px; 
+            max-width: 1200px;
+            margin: 0 auto; 
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Seksyen Tajuk Kecil */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            color: #1e3d2f;
+            margin: 0 0 10px 0;
+        }
+
+        .section-title p {
+            color: #627d6e;
+            margin: 0;
+            font-size: 15px;
+        }
+        
+        /* Grid Kad Ciri-Ciri (3 Kolum Bersih) */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(30, 61, 47, 0.04);
+            border: 1px solid #d2e0d7;
+            text-align: center;
+        }
+        
+        .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background-color: #e3ede7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px auto;
+            color: #27ae60;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 12px 0;
+            color: #1e3d2f;
+            font-size: 20px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #4a6154;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Flash Message Banner Moden (Kekalan Back-end) */
+        .alert-flash {
+            background-color: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px auto;
+            max-width: 1160px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.2);
+        }
+
+        /* =========================================================================
+           INTERAKTIF: KESAN ANIMASI MIKRO (CSS ANIMATIONS & HOVER EFFECTS)
+           ========================================================================= */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animasi Kemasukan Elemen Utama */
+        .hero-container h1, .hero-container p, .cta-btn {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .feature-card {
+            animation: fadeInUp 1s ease forwards;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Kesan Hover Kad & Ikon Pusing Ringan */
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(30, 61, 47, 0.08);
+            border-color: #27ae60;
+        }
+
+        .feature-card:hover .icon-wrapper {
+            transform: scale(1.15) rotate(5deg);
+            background-color: #27ae60;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand-container">
+            <img src="{{ url_for('static', filename='AICoReS_LOGO.png') }}" alt="AICoReS Logo" class="brand-logo-img">
+            <div class="brand-text">AICoReS</div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/" class="{{ 'active' if request.path == '/' else '' }}">Halaman Utama</a>
+            <a href="/klien-page" class="{{ 'active' if request.path == '/klien-page' else '' }}" onclick="sekatAkses(event)">Padanan</a>
+            <a href="/profil-page" class="{{ 'active' if request.path == '/profil-page' else '' }}" onclick="sekatAkses(event)">Profil</a>
+            
+            {% if sudah_login %}
+                <a href="/logout" onclick="sahkanLogKeluar(event)" style="color: #c0392b;">Log Keluar</a>
+            {% else %}
+                <a href="/login-page" class="{{ 'active' if request.path == '/login-page' else '' }}">Log Masuk</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="hero-container">
+        <h1>SELAMAT DATANG KE AICoReS!</h1>
+        <p>Temukan Padanan Kaunselor dan Klien yang Tepat dengan AICoReS</p>
+        
+        {% if not sudah_login %}
+            <a href="/login-page" class="cta-btn">Mula Akses Portal</a>
+        {% else %}
+            <a href="/klien-page" class="cta-btn">Lihat Padanan Anda</a>
+        {% endif %}
+    </div>
+
+    <div class="main-content">
+        
+        <div class="section-title">
+            <h2>Bagaimana AICoReS Berfungsi?</h2>
+            <p>Tiga fasa utama dalam memproses data dan menghasilkan padanan terbaik.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon-wrapper">📊</div>
+                <h3>1. Pengumpulan Data</h3>
+                <p>Pengguna melengkapkan profil dan memilih beberapa pilihan di portal web.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon-wrapper">🧠</div>
+                <h3>2. Padanan Algoritma Hibrid</h3>
+                <p>Sistem menapis kriteria utama secara <b>Rule-Based</b> dan mengira peratusan keserasian personaliti menggunakan formula <b>Euclidean Distance</b>.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon-wrapper">⏱️</div>
+                <h3>3. Analisis Pantas</h3>
+                <p>Pengguna menerima senarai kaunselor/klien yang sepadan kurang dari 3 saat bagi membolehkan persediaan awal dilakukan.</p>
+            </div>
+        </div>
+
+        <div class="section-title" style="margin-top: 60px;">
+            <h2>Inspirasi Hari Ini</h2>
+            <div style="background: white; padding: 30px; border-radius: 16px; border: 1px dashed #cbdcd0; max-width: 700px; margin: 20px auto; box-shadow: 0 4px 12px rgba(0,0,0,0.01);">
+                <p id="quote-text" style="font-style: italic; font-size: 16px; color: #1e3d2f; font-weight: 500; margin: 0; line-height: 1.6;">
+                    "Memuatkan mutiara kata..."
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Tangkap status login daripada pelayan Flask
+        var userSudahLogin = {{ sudah_login|tojson }};
+
+        // 1. Sekat Akses Tanpa Login Menggunakan SweetAlert2
+        function sekatAkses(event) {
+            if (!userSudahLogin) {
+                event.preventDefault(); 
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Akses Disekat',
+                    text: 'Sila Log Masuk Terlebih Dahulu!',
+                    confirmButtonColor: '#27ae60'
+                });
+            }
+        }
+
+        // 2. Pengesahan Log Keluar Premium & Lancar
+        function sahkanLogKeluar(event) {
+            event.preventDefault(); // Menghentikan lompatan terus pautan asal
+            const targetUrl = event.currentTarget.getAttribute('href');
+
+            Swal.fire({
+                title: 'Log Keluar?',
+                text: "Anda pasti untuk meninggalkan sesi peranti ini?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#c0392b',
+                cancelButtonColor: '#7f8c8d',
+                confirmButtonText: 'Ya, Log Keluar',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Berjaya!',
+                        text: 'Anda telah berjaya log keluar dari portal.',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                    // Tunggu animasi sukses selesai (1.5 saat), kemudian terus keluar
+                    setTimeout(() => { window.location.href = targetUrl; }, 1500);
+                }
+            });
+        }
+
+        // 3. Logik Menjana Kata Hikmah Rawak (Mental Health Quotes)
+        const quotes = [
+            '"Setiap langkah kecil ke hadapan adalah kemajuan. Anda tidak bersendirian."',
+            '"Mencari bantuan bukanlah tanda kelemahan, ia adalah bukti keberanian anda."',
+            '"Emosi anda adalah sah. Ambil masa, bernafas, dan teruskan melangkah."',
+            '"Di AICoReS, kami percaya setiap jiwa layak mendapatkan sokongan kesihatan mental yang terbaik."',
+            '"Kesihatan mental anda adalah keutamaan. Jangan abaikan suara hati anda sendiri."'
+        ];
+
+        window.onload = function() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quote-text').innerText = randomQuote;
+        };
+    </script>
+
+</body>
+</html>

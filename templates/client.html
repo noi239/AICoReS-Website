@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senarai Klien - AICoReS</title>
+    <style>
+        /* Global Styles */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #e3ede7; 
+            margin: 0; 
+            padding: 0;
+            display: flex; 
+            flex-direction: column;
+            min-height: 100vh; 
+            color: #1b2e24;
+        }
+
+        /* NAVBAR KONSISTEN (AICoReS Theme) */
+        .navbar { 
+            background-color: #ffffff; 
+            color: #1e3d2f; 
+            padding: 15px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(30, 61, 47, 0.05); 
+        }
+        
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px; 
+        }
+
+        .brand-logo-img {
+            height: 40px; 
+            width: auto;  
+            border-radius: 4px; 
+        }
+        
+        .brand-text { 
+            font-size: 20px; 
+            font-weight: bold; 
+            margin: 0;
+            color: #1e3d2f; 
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px; 
+        }
+
+        .nav-links a { 
+            color: #4a6154; 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 5px 0; 
+            transition: color 0.2s ease, border-bottom 0.2s ease;
+            border-bottom: 2px solid transparent; 
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover, .nav-links a.active { 
+            color: #1e3d2f; 
+            border-bottom: 2px solid #27ae60; 
+        }
+
+        /* Container Utama */
+        .main-container {
+            flex: 1;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .header-section {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #cbdcd0;
+            padding-bottom: 15px;
+        }
+
+        .header-section h2 {
+            margin: 0 0 10px 0;
+            color: #1e3d2f;
+            font-size: 28px;
+        }
+
+        .header-section p {
+            margin: 0;
+            color: #4a6154;
+            font-size: 15px;
+        }
+
+        /* Susunan Grid Kad Klien */
+        .client-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        /* Gaya Kad Klien */
+        .client-card {
+            background-color: #f1f6f3;
+            border: 1px solid #d2e0d7;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(30, 61, 47, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .client-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(30, 61, 47, 0.08);
+            border-color: #27ae60;
+        }
+
+        .client-body {
+            flex: 1; /* Mengisi ruang kosong tengah supaya segmen DASS selaras ke bawah */
+        }
+
+        .client-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e1ebe5;
+            padding-bottom: 12px;
+        }
+
+        .client-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3d2f;
+            margin: 0 0 5px 0;
+        }
+
+        .client-meta {
+            font-size: 13px;
+            color: #627d6e;
+            margin: 0;
+            text-transform: capitalize;
+        }
+
+        /* Badge untuk Peratus Padanan */
+        .badge {
+            background-color: #27ae60;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(39, 174, 96, 0.2);
+            white-space: nowrap;
+        }
+
+        .client-info-item {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #3b5245;
+        }
+
+        .client-info-item strong {
+            color: #1b2e24;
+        }
+
+        /* Bahagian Skor DASS Klien */
+        .dass-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px; 
+            border: 1px solid #e1ebe5;
+        }
+
+        .dass-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #4a6154;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dass-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .dass-score {
+            font-size: 11px;
+            color: #555;
+        }
+
+        .dass-score div:first-child {
+            font-weight: bold;
+            font-size: 16px;
+            color: #e74c3c;
+        }
+
+        /* Kotak Amaran Tiada Data */
+        .no-data-box {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 50px;
+            background-color: #f1f6f3;
+            border: 1px dashed #c2d1c8;
+            border-radius: 12px;
+            color: #627d6e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand-container">
+            <img src="{{ url_for('static', filename='AICoReS_LOGO.png') }}" alt="AICoReS Logo" class="brand-logo-img">
+            <div class="brand-text">AICoReS</div>
+        </div>
+        <div class="nav-links">
+            <a href="/">Halaman Utama</a>
+            <a href="/klien-page" class="active">Padanan</a>
+            <a href="/profil-page">Profil</a>
+            <a href="/logout">Log Keluar</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="header-section">
+            <h2>Padanan Senarai Klien</h2>
+            <p>Sistem memaparkan senarai klien yang telah ditapis melalui algoritma <strong>Rule-Based</strong> (jantina, bidang kepakaran, sesi, bahasa) dan juga mengikut nilai <strong>Euclidean Distance</strong> terkecil.</p>
+        </div>
+
+        <div class="client-grid">
+            {% if clients %}
+                {% for klien in clients %}
+                <div class="client-card">
+                    <div class="client-body">
+                        <div class="client-header">
+                            <div>
+                                <h3 class="client-name">{{ klien.name }}</h3>
+                                <p class="client-meta">ID: {{ klien.id }} • {{ klien.gender }}</p>
+                            </div>
+                            <span class="badge" title="Peratusan padanan kaunselor dan klien">
+                                Sepadan: {{ klien.match_percentage }}%
+                            </span>
+                        </div>
+                        
+                        <div class="client-info-item"><strong>Isu Permasalahan:</strong> {{ klien.issue }}</div>
+                        <div class="client-info-item"><strong>Bahasa:</strong> {{ klien.bahasa }}</div>
+                        <div class="client-info-item"><strong>Mod Sesi:</strong> {{ klien.sesi }}</div>
+                    </div>
+                    
+                    <div class="dass-section">
+                        <div class="dass-title">Skor Ujian DASS-21</div>
+                        <div class="dass-grid">
+                            <div class="dass-score">
+                                <div>{{ klien.depression }}</div>
+                                <div>Kemurungan</div>
+                            </div>
+                            <div class="dass-score">
+                                <div>{{ klien.anxiety }}</div>
+                                <div>Kebimbangan</div>
+                            </div>
+                            <div class="dass-score">
+                                <div>{{ klien.stress }}</div>
+                                <div>Tekanan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-data-box">
+                    <h3>Tiada klien yang sepadan ditemui buat masa ini.</h3>
+                    <p>Sistem menapis padanan klien berdasarkan kesamaan tepat bagi kriteria <strong>jantina, bidang kepakaran, sesi, dan bahasa</strong> anda.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

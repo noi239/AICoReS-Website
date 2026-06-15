@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Masuk Klien - AICoReS</title>
+    <style>
+        /* Global Styles */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #e3ede7; 
+            margin: 0; 
+            padding: 0;
+            display: flex; 
+            flex-direction: column;
+            min-height: 100vh; 
+            color: #1b2e24;
+        }
+
+        /* Navbar Layout (Konsisten dengan Tema AICoReS) */
+        .navbar { 
+            background-color: #ffffff; 
+            color: #1e3d2f; 
+            padding: 15px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(30, 61, 47, 0.05); 
+        }
+        
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px; 
+        }
+
+        .brand-logo-img {
+            height: 40px; 
+            width: auto;  
+            border-radius: 4px; 
+        }
+        
+        .brand-text { 
+            font-size: 20px; 
+            font-weight: bold; 
+            margin: 0;
+            color: #1e3d2f; 
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px; 
+        }
+
+        .nav-links a { 
+            color: #4a6154; 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 5px 0; 
+            transition: color 0.2s ease, border-bottom 0.2s ease;
+            border-bottom: 2px solid transparent; 
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover, .nav-links a.active { 
+            background-color: transparent; 
+            color: #1e3d2f; 
+            border-bottom: 2px solid #27ae60; 
+        }
+
+        /* Kontainer tengah untuk memosisikan kotak log masuk */
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        /* Kotak Log Masuk Klien (Disamakan 550px) */
+        .login-box { 
+            background-color: #f1f6f3; 
+            padding: 40px 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 24px rgba(30, 61, 47, 0.08); 
+            width: 550px; 
+            border: 1px solid #d2e0d7; 
+            box-sizing: border-box;
+        }
+        
+        .logo-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 { 
+            text-align: center; 
+            color: #1e3d2f; 
+            margin-top: 0;
+            margin-bottom: 30px; 
+            font-size: 28px;
+        }
+        
+        .input-group { 
+            margin-bottom: 22px; 
+            text-align: left; 
+        }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            color: #4a6154; 
+            font-weight: bold; 
+            font-size: 14px; 
+        }
+        
+        input { 
+            width: 100%; 
+            padding: 13px; 
+            border: 1px solid #c2d1c8; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            background-color: #ffffff;
+            color: #1b2e24;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #27ae60; 
+        }
+
+        /* Kontainer untuk input kata laluan */
+        .password-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-container input {
+            padding-right: 42px; 
+        }
+
+        /* Rekabentuk butang toggle ikon mata */
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #556b5f;
+            transition: color 0.2s ease;
+        }
+
+        .toggle-password:hover {
+            color: #27ae60; 
+        }
+
+        .toggle-password svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .btn { 
+            width: 100%; 
+            padding: 13px; 
+            background-color: #27ae60; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 16px; 
+            font-weight: bold;
+            cursor: pointer; 
+            margin-top: 10px; 
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px rgba(39, 174, 96, 0.15);
+        }
+        
+        .btn:hover { 
+            background-color: #219653; 
+            box-shadow: 0 4px 12px rgba(33, 150, 83, 0.25);
+        }
+
+        /* Rekabentuk teks pendaftaran di bawah butang */
+        .register-link {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #4a6154;
+            text-align: center;
+        }
+
+        .register-link a {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+
+        .register-link a:hover {
+            color: #1e3d2f;
+            text-decoration: underline;
+        }
+
+        /* Rekabentuk kotak teks amaran di bawah butang */
+        .error-message {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fde8e8; 
+            color: #e74c3c; 
+            border: 1px solid #f8b4b4;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand-container">
+            <img src="{{ url_for('static', filename='AICoReS_LOGO.png') }}" alt="AICoReS Logo" class="brand-logo-img">
+            <div class="brand-text">AICoReS Portal Klien</div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/">Halaman Utama</a>
+            <a href="/ujian-dass">Ujian DASS</a>
+            <a href="/cari-kaunselor">Cari Kaunselor</a>
+            <a href="/client-login-page" class="active">Log Masuk Klien</a>
+        </div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='AICoReS_LOGO.png') }}" alt="AICoReS Logo" class="brand-logo-img">
+            </div>
+            
+            <h2>Log Masuk Klien</h2>
+            
+            <form action="/login-client-submit" method="POST">
+                <div class="input-group">
+                    <label>Nama Pengguna Klien</label>
+                    <input type="text" name="username" placeholder="Masukkan nama pengguna klien" required>
+                </div>
+                <div class="input-group">
+                    <label>Kata Laluan</label>
+                    <div class="password-container">
+                        <input type="password" name="password" id="password" placeholder="Masukkan kata laluan" required>
+                        
+                        <span class="toggle-password" id="togglePassword">
+                            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Masuk Portal Klien</button>
+            </form>
+
+            <div class="register-link">
+                Klien baharu? <a href="/client-register-page">Daftar akaun klien di sini.</a>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="error-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        const eyeOpenPath = `
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+        `;
+
+        const eyeClosedPath = `
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12c1.388 4.177 5.32 7.178 9.963 7.178 2.144 0 4.137-.62 5.811-1.697m3.372-3.411A10.449 10.449 0 0 0 22.066 12c-1.388-4.177-5.32-7.178-9.963-7.178-1.188 0-2.327.198-3.395.565M2 2l20 20M12.242 12.242a3 3 0 0 1-4.243-4.243" />
+        `;
+
+        togglePasswordBtn.addEventListener('click', function () {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = eyeClosedPath; 
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = eyeOpenPath; 
+            }
+        });
+    </script>
+
+</body>
+</html>

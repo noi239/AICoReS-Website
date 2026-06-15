@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Klien - AICoReS</title>
+    <style>
+        /* Global Styles */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #e3ede7; 
+            margin: 0; 
+            padding: 0; 
+            display: flex;
+            flex-direction: column; 
+            min-height: 100vh; 
+            color: #1b2e24; 
+        }
+        
+        /* Navbar Layout (AICoReS Standardized) */
+        .navbar { 
+            background-color: #ffffff; 
+            color: #1e3d2f; 
+            padding: 15px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(30, 61, 47, 0.05); 
+        }
+        
+        .brand-container { display: flex; align-items: center; gap: 15px; }
+        .brand-logo-img { height: 70px; width: auto; border-radius: 6px; }
+        .brand-text { font-size: 24px; font-weight: bold; color: #1e3d2f; letter-spacing: 0.5px; }
+        
+        .nav-links { display: flex; align-items: center; gap: 25px; }
+        .nav-links a { 
+            color: #4a6154; 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 5px 0; 
+            border-bottom: 2px solid transparent; 
+            transition: all 0.2s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #1e3d2f; border-bottom: 2px solid #27ae60; }
+
+        /* Main Content */
+        .main-content { flex: 1; padding: 40px 20px; box-sizing: border-box; max-width: 850px; margin: 0 auto; width: 100%; }
+        
+        .profile-card { 
+            background-color: #f1f6f3; 
+            padding: 40px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(30, 61, 47, 0.06); 
+            border: 1px solid #d2e0d7; 
+        }
+        
+        /* --- PROFIL HEADER REKABENTUK PREMIUM --- */
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* Bulatan Profil Klien (Tema Hijau) */
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(30, 61, 47, 0.12);
+            overflow: hidden;
+            background-color: #27ae60; 
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        .avatar-container:hover {
+            transform: scale(1.03);
+        }
+
+        .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+        .avatar-initial { color: #ffffff; font-size: 52px; font-weight: bold; text-transform: uppercase; user-select: none; }
+        
+        .profile-header h2 { margin: 0 0 5px 0; color: #1e3d2f; font-size: 26px; font-weight: 700; }
+        .profile-id-badge { background-color: #d2e0d7; color: #3d5446; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+
+        /* --- INTERAKTIF: SISTEM TAB NAVIGATION --- */
+        .profile-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #c2d1c8;
+            padding-bottom: 10px;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #7a9485;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+        }
+        .tab-btn:hover {
+            color: #1e3d2f;
+            background-color: rgba(39, 174, 96, 0.08);
+        }
+        .tab-btn.active {
+            color: #ffffff;
+            background-color: #27ae60;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.2);
+        }
+
+        /* Kandungan Tab */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Info Grid Layout */
+        .info-grid { display: grid; grid-template-columns: 200px 1fr; row-gap: 22px; align-items: center; }
+        .info-label { font-weight: 600; color: #4a6154; font-size: 15px; }
+        .info-value { color: #1b2e24; font-size: 15px; font-weight: 500; }
+
+        /* --- GAYA LENCANA (TAGS) --- */
+        .tag-container { display: flex; flex-wrap: wrap; gap: 8px; }
+        .badge-tag {
+            background-color: #ffffff;
+            color: #27ae60;
+            border: 1px solid #27ae60;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .badge-tag.lang { color: #2980b9; border-color: #2980b9; }
+
+        /* --- REKABENTUK PROGRESS BAR VISUAL --- */
+        .score-container {
+            margin-bottom: 20px;
+        }
+        .score-info {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 14px;
+            color: #4a6154;
+            margin-bottom: 6px;
+        }
+        .progress-bar-bg {
+            background-color: #e3ede7;
+            border-radius: 10px;
+            height: 12px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid #c2d1c8;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0;
+        }
+        .fill-kemurungan { background-color: #e74c3c; }
+        .fill-kebimbangan { background-color: #f39c12; }
+        .fill-tekanan { background-color: #3498db; }
+
+        /* Responsiveness */
+        @media (max-width: 650px) {
+            .info-grid { grid-template-columns: 1fr; row-gap: 6px; }
+            .info-label { margin-top: 10px; font-size: 14px; }
+            .navbar { padding: 15px 20px; }
+            .profile-card { padding: 25px; }
+            .tab-btn { padding: 10px 12px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand-container">
+            <img src="{{ url_for('static', filename='AICoReS_LOGO.png') }}" alt="AICoReS Logo" class="brand-logo-img">
+            <div class="brand-text">AICoReS</div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/">Halaman Utama</a>
+            <a href="/klien-page">Padanan</a> 
+            <a href="/profil-page" class="active">Profil</a>
+            <a href="/logout" style="color: #c0392b;">Log Keluar</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="profile-card">
+            
+            <div class="profile-header">
+                <div class="avatar-container">
+                    {% if client.gambar %}
+                        <img src="{{ url_for('static', filename='uploads/' + client.gambar) }}" alt="Profil Klien" class="avatar-img">
+                    {% else %}
+                        <div class="avatar-initial">
+                            {% if client.nama %}{{ client.nama[0] }}{% elif client.username %}{{ client.username[0] }}{% else %}K{% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+                <h2>{{ client.nama | title if client.nama else 'Profil Klien' }}</h2>
+                <span class="profile-id-badge">ID Klien: {{ client.id if client.id else '-' }}</span>
+            </div>
+
+            <div class="profile-tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'perpersonal')">Maklumat Peribadi</button>
+                <button class="tab-btn" onclick="switchTab(event, 'status-minda')">Status & Skor Minda (DASS)</button>
+            </div>
+
+            <div id="perpersonal" class="tab-content active">
+                <div class="info-grid">
+                    <div class="info-label">Nama Penuh</div>
+                    <div class="info-value">: {{ client.nama if client.nama else '-' }}</div>
+
+                    <div class="info-label">Nama Pengguna</div>
+                    <div class="info-value">: {{ client.username if client.username else '-' }}</div>
+
+                    <div class="info-label">Jantina</div>
+                    <div class="info-value">: {{ client.jantina if client.jantina else '-' }}</div>
+
+                    <div class="info-label">Tarikh Lahir</div>
+                    <div class="info-value">: {{ client.tarikh_lahir[:10] if client.tarikh_lahir else '-' }}</div>
+                    
+                    <div class="info-label">Alamat Emel</div>
+                    <div class="info-value">: {{ client.email if client.email else '-' }}</div>
+
+                    <div class="info-label">Pilihan Bahasa</div>
+                    <div class="info-value">: 
+                        {% if client.bahasa %}
+                            <div class="tag-container" style="display:inline-flex; margin-left: 5px;">
+                                {% for lang in client.bahasa.split(',') %}
+                                    <span class="badge-tag lang">{{ lang.strip() }}</span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div id="status-minda" class="tab-content">
+                <div class="info-grid" style="margin-bottom: 30px;">
+                    <div class="info-label">Isu Permasalahan</div>
+                    <div class="info-value">: 
+                        {% if client.bidang_kepakaran %}
+                            <div class="tag-container" style="display:inline-flex; margin-left: 5px;">
+                                {% for masalah in client.bidang_kepakaran.split(',') %}
+                                    <span class="badge-tag">{{ masalah.strip() }}</span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </div>
+
+                    <div class="info-label">Pilihan Sesi</div>
+                    <div class="info-value">: {{ client.sesi if client.sesi else '-' }}</div>
+                </div>
+
+                <h3 style="color: #1e3d2f; border-bottom: 1px solid #c2d1c8; padding-bottom: 8px; margin-bottom: 20px;">Skor Ujian DASS-21</h3>
+                
+                <div class="score-container">
+                    <div class="score-info">
+                        <span>Skor Kemurungan</span>
+                        <span>{{ client.skor_kemurungan if client.skor_kemurungan else '0' }} / 5</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill fill-kemurungan" style="width: {{ (client.skor_kemurungan | int * 20) if client.skor_kemurungan else 0 }}%"></div>
+                    </div>
+                </div>
+
+                <div class="score-container">
+                    <div class="score-info">
+                        <span>Skor Kebimbangan</span>
+                        <span>{{ client.skor_kebimbangan if client.skor_kebimbangan else '0' }} / 5</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill fill-kebimbangan" style="width: {{ (client.skor_kebimbangan | int * 20) if client.skor_kebimbangan else 0 }}%"></div>
+                    </div>
+                </div>
+
+                <div class="score-container">
+                    <div class="score-info">
+                        <span>Skor Tekanan</span>
+                        <span>{{ client.skor_tekanan if client.skor_tekanan else '0' }} / 5</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill fill-tekanan" style="width: {{ (client.skor_tekanan | int * 20) if client.skor_tekanan else 0 }}%"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function switchTab(event, tabId) {
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+
+            const tabButtons = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

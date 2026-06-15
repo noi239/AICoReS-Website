@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Masuk - AICoReS</title>
+    <style>
+        /* Global Styles */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #e3ede7; 
+            margin: 0; 
+            padding: 0;
+            display: flex; 
+            flex-direction: column;
+            min-height: 100vh; 
+            color: #1b2e24;
+        }
+
+        /* Navbar Layout */
+        .navbar { 
+            background-color: #ffffff; 
+            color: #1e3d2f; 
+            padding: 15px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(30, 61, 47, 0.05); 
+        }
+        
+        .brand-container { display: flex; align-items: center; gap: 12px; }
+        .brand-logo-img { height: 40px; width: auto; border-radius: 4px; }
+        .brand-text { font-size: 20px; font-weight: bold; margin: 0; color: #1e3d2f; letter-spacing: 0.5px; }
+        
+        .nav-links { display: flex; align-items: center; gap: 25px; }
+        .nav-links a { 
+            color: #4a6154; 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 5px 0; 
+            transition: color 0.2s ease, border-bottom 0.2s ease;
+            border-bottom: 2px solid transparent; 
+        }
+        .nav-links a:hover, .nav-links a.active { color: #1e3d2f; border-bottom: 2px solid #27ae60; }
+
+        /* Kontainer Tengah */
+        .login-container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
+        
+        /* INTERAKTIF: Kotak log masuk ada kesan tumpuan subtle */
+        .login-box { 
+            background-color: #f1f6f3; 
+            padding: 40px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(30, 61, 47, 0.05); 
+            width: 100%;
+            max-width: 480px; 
+            border: 1px solid #d2e0d7; 
+            box-sizing: border-box;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .login-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(30, 61, 47, 0.1);
+        }
+        
+        .logo-container { margin-bottom: 15px; text-align: center; }
+        .logo-container img {
+            transition: transform 0.3s ease;
+        }
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+        
+        h2 { text-align: center; color: #1e3d2f; margin-top: 0; margin-bottom: 25px; font-size: 26px; font-weight: 700; }
+        
+        /* --- INTERAKTIF: ROLE SELECTOR SLIDER --- */
+        .role-selector {
+            display: flex;
+            background-color: #e3ede7;
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #c2d1c8;
+            position: relative;
+        }
+        .role-option {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .role-option input[type="radio"] {
+            display: none; 
+        }
+        .role-option label {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #4a6154;
+            font-weight: bold;
+            font-size: 15px;
+            transition: color 0.3s ease;
+            margin-bottom: 0;
+            text-align: center;
+        }
+        /* Kesan warna teks bertukar bila aktif */
+        .role-option input[type="radio"]:checked + label {
+            color: white;
+        }
+        
+        /* Gelongsor latar belakang hijau yang smooth */
+        .role-selector::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            background-color: #27ae60;
+            border-radius: 8px;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+        }
+        /* Alihkan slider ke kanan jika Klien dipilih */
+        .role-selector:has(#role_klien:checked)::before {
+            transform: translateX(100%);
+        }
+
+        .input-group { margin-bottom: 22px; text-align: left; position: relative; }
+        label { display: block; margin-bottom: 8px; color: #4a6154; font-weight: 600; font-size: 14px; }
+        
+        /* INTERAKTIF: Gaya kotak input yang lebih dinamik */
+        input[type="text"], input[type="password"] { 
+            width: 100%; 
+            padding: 13px 16px; 
+            border: 1px solid #c2d1c8; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            background-color: #ffffff; 
+            color: #1b2e24; 
+            font-size: 14px;
+            transition: all 0.25s ease;
+        }
+        input:focus { 
+            outline: none; 
+            border-color: #27ae60; 
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.15);
+            background-color: #ffffff;
+        }
+
+        .password-container { position: relative; display: flex; align-items: center; width: 100%; }
+        .password-container input { padding-right: 46px; }
+        
+        /* INTERAKTIF: Ikon mata melantun sedikit bila dihampiri */
+        .toggle-password { 
+            position: absolute; 
+            right: 14px; 
+            cursor: pointer; 
+            color: #7a9485; 
+            display: flex; 
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .toggle-password:hover { 
+            color: #27ae60; 
+            transform: scale(1.1);
+        }
+        .toggle-password svg { width: 22px; height: 22px; transition: all 0.3s ease; }
+        
+        .btn { 
+            width: 100%; padding: 14px; background-color: #27ae60; color: white; border: none; 
+            border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; 
+            box-shadow: 0 4px 6px rgba(39, 174, 96, 0.15); transition: all 0.2s ease;
+        }
+        .btn:hover { 
+            background-color: #219653; 
+            box-shadow: 0 6px 16px rgba(33, 150, 83, 0.3); 
+            transform: translateY(-1px);
+        }
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .register-link { margin-top: 25px; font-size: 14px; color: #4a6154; text-align: center; }
+        .register-link a { color: #27ae60; text-decoration: none; font-weight: bold; transition: color 0.2s; }
+        .register-link a:hover { color: #1e3d2f; text-decoration: underline; }
+        
+        .error-message { 
+            margin-top: 15px; padding: 12px; background-color: #fde8e8; color: #e74c3c; 
+            border: 1px solid #f8b4b4; border-radius: 8px; font-size: 13px; font-weight: bold; 
+            text-align: center; animation: shake 0.4s ease-in-out;
+        }
+
+        /* Animasi gegaran sekiranya ada ralat */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        /* --- INTERAKTIF: ANIMASI MODAL POP-UP --- */
+        .modal-overlay {
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background-color: rgba(18, 38, 29, 0.5); 
+            backdrop-filter: blur(4px); /* Kesan kabur di latar belakang */
+            z-index: 1000; 
+            justify-content: center; 
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-box {
+            background-color: #f1f6f3; 
+            padding: 35px; 
+            border-radius: 16px; 
+            width: 90%; 
+            max-width: 400px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15); 
+            border: 1px solid #d2e0d7; 
+            text-align: center; 
+            position: relative;
+            transform: scale(0.85);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Class apabila modal dipicu aktif */
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+        
+        .close-btn {
+            position: absolute; top: 15px; right: 18px; font-size: 24px; 
+            cursor: pointer; color: #7a9485; font-weight: bold; transition: color 0.2s, transform 0.2s;
+        }
+        .close-btn:hover { color: #c0392b; transform: scale(1.1); }
+
+        .modal-btn {
+            display: block; padding: 14px; border-radius: 8px; font-weight: bold; 
+            text-decoration: none; transition: all 0.2s ease; text-align: center;
+        }
+        .modal-btn-client {
+            background-color: #ffffff; color: #1e3d2f; border: 2px solid #c2d1c8;
+        }
+        .modal-btn-client:hover {
+            border-color: #27ae60; background-color: #e3ede7; transform: translateY(-1px);
+        }
+        .modal-btn-counselor {
+            background-color: #27ae60; color: white; margin-top: 12px;
+            box-shadow: 0 4px 6px rgba(39, 174, 96, 0.1);
+        }
+        .modal-btn-counselor:hover {
+            background-color: #219653; transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(33, 150, 83, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand-container">
+            <img src="{{ url_for('static', filename='AICoReS_LOGO.png') }}" alt="AICoReS Logo" class="brand-logo-img">
+            <div class="brand-text">AICoReS</div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/">Halaman Utama</a>
+            
+            {% if session.get('logged_in') %}
+                <a href="/klien-page">Padanan</a>
+                <a href="/profil-page">Profil</a>
+                <a href="/logout" style="color: #c0392b;">Log Keluar</a>
+            {% else %}
+                <a href="/login-page" class="active">Log Masuk</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-container">
+                <img src="{{ url_for('static', filename='AICoReS_LOGO.png') }}" alt="AICoReS Logo" class="brand-logo-img">
+            </div>
+            
+            <h2>Log Masuk AICoReS</h2>
+            
+            <form action="/login-submit" method="POST">
+                <div class="role-selector">
+                    <div class="role-option">
+                        <input type="radio" id="role_kaunselor" name="user_role" value="counselor" checked>
+                        <label for="role_kaunselor">Kaunselor</label>
+                    </div>
+                    <div class="role-option">
+                        <input type="radio" id="role_klien" name="user_role" value="client">
+                        <label for="role_klien">Klien</label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Nama Pengguna</label>
+                    <input type="text" name="username" placeholder="Masukkan nama pengguna anda" required>
+                </div>
+                <div class="input-group">
+                    <label>Kata Laluan</label>
+                    <div class="password-container">
+                        <input type="password" name="password" id="password" placeholder="Masukkan kata laluan anda" required>
+                        <span class="toggle-password" id="togglePassword">
+                            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Masuk</button>
+            </form>
+
+            <div class="register-link">
+                Belum mempunyai akaun? <a href="#" onclick="openRegisterModal(event)">Daftar sekarang.</a>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="error-message">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal-overlay">
+        <div class="modal-box">
+            <span onclick="closeRegisterModal()" class="close-btn">&times;</span>
+            
+            <h3 style="margin-top: 0; color: #1e3d2f; font-size: 22px; margin-bottom: 10px; font-weight: 700;">Daftar Akaun Baharu</h3>
+            <p style="color: #4a6154; font-size: 14px; margin-bottom: 25px;">Sila pilih peranan anda untuk meneruskan pendaftaran:</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+                <a href="/register-klien" class="modal-btn modal-btn-client">
+                    Saya adalah Klien
+                </a>
+                <a href="/register" class="modal-btn modal-btn-counselor">
+                    Saya adalah Kaunselor
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const passwordInput = document.getElementById('password');
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        const eyeOpenPath = `<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />`;
+        const eyeClosedPath = `<path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12c1.388 4.177 5.32 7.178 9.963 7.178 2.144 0 4.137-.62 5.811-1.697m3.372-3.411A10.449 10.449 0 0 0 22.066 12c-1.388-4.177-5.32-7.178-9.963-7.178-1.188 0-2.327.198-3.395.565M2 2l20 20M12.242 12.242a3 3 0 0 1-4.243-4.243" />`;
+
+        togglePasswordBtn.addEventListener('click', function () {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = eyeClosedPath; 
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = eyeOpenPath; 
+            }
+        });
+
+        // JAVASCRIPT: Mengawal kesan transisi lembut untuk Modal Pop-up
+        function openRegisterModal(event) {
+            event.preventDefault(); 
+            const modal = document.getElementById('registerModal');
+            modal.style.display = 'flex';
+            // setTimeout digunakan supaya CSS transition 'opacity' dan 'scale' berjalan lancar
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        }
+
+        function closeRegisterModal() {
+            const modal = document.getElementById('registerModal');
+            modal.classList.remove('active');
+            // Tunggu animasi CSS tamat (0.3s) sebelum menukarkan display kepada 'none'
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('registerModal');
+            if (event.target == modal) {
+                closeRegisterModal();
+            }
+        }
+    </script>
+
+</body>
+</html>

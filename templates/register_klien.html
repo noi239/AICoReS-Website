@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akaun Klien - AICoReS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Global Styles */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #e3ede7; 
+            margin: 0; 
+            padding: 0;
+            display: flex; 
+            flex-direction: column;
+            min-height: 100vh; 
+            color: #1b2e24;
+        }
+
+        /* NAVBAR KONSISTEN (AICoReS Theme) */
+        .navbar { 
+            background-color: #ffffff; 
+            color: #1e3d2f; 
+            padding: 15px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(30, 61, 47, 0.05); 
+        }
+        
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px; 
+        }
+
+        .brand-logo-img {
+            height: 40px; 
+            width: auto;  
+            border-radius: 4px; 
+        }
+        
+        .brand-text { 
+            font-size: 20px; 
+            font-weight: bold; 
+            margin: 0;
+            color: #1e3d2f; 
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px; 
+        }
+
+        .nav-links a { 
+            color: #4a6154; 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 5px 0; 
+            transition: color 0.2s ease, border-bottom 0.2s ease;
+            border-bottom: 2px solid transparent; 
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover, .nav-links a.active { 
+            background-color: transparent; 
+            color: #1e3d2f; 
+            border-bottom: 2px solid #27ae60; 
+        }
+
+        /* Container Tengah */
+        .register-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        /* Kotak Pendaftaran Lebar Maksimum 750px */
+        .register-box { 
+            background-color: #f1f6f3; 
+            padding: 40px 45px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 24px rgba(30, 61, 47, 0.08); 
+            width: 100%;
+            max-width: 750px; 
+            border: 1px solid #d2e0d7; 
+            box-sizing: border-box;
+        }
+        
+        h2 { 
+            text-align: center; 
+            color: #1e3d2f; 
+            margin-top: 0;
+            margin-bottom: 10px; 
+            font-size: 28px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #4a6154;
+            margin-bottom: 35px;
+            font-size: 14px;
+        }
+
+        /* Susunan Grid 2 Kolom */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 25px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Pembahagi Kategori */
+        .section-divider {
+            grid-column: span 2;
+            color: #1e3d2f;
+            border-bottom: 1px solid #c2d1c8;
+            margin: 20px 0 15px 0;
+            padding-bottom: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Gaya untuk Tooltip Info DASS */
+        .info-tooltip {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #27ae60;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .info-tooltip:hover {
+            background-color: #219653;
+        }
+
+        .info-tooltip::after {
+            content: "Ambil ujian DASS-21";
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1e3d2f;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: normal;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+
+        .info-tooltip::before {
+            content: "";
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: #1e3d2f transparent transparent transparent;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            z-index: 10;
+        }
+
+        .info-tooltip:hover::after, .info-tooltip:hover::before {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .input-group { 
+            margin-bottom: 20px; 
+            text-align: left;
+        }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            color: #4a6154; 
+            font-weight: bold; 
+            font-size: 13px; 
+        }
+
+        /* GAYA BARU: Bekas Khas untuk Input Kata Laluan & Ikon */
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper input {
+            padding-right: 40px; /* Beri ruang di kanan supaya teks tidak bertindan dengan ikon */
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            color: #7a9485;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.2s ease;
+            user-select: none;
+        }
+
+        .toggle-password:hover {
+            color: #27ae60; /* Tukar warna hijau AICoReS bila hover */
+        }
+
+        /* GAYA UNTUK KOTAK SEMAK */
+        .checkbox-container {
+            background-color: #ffffff;
+            border: 1px solid #c2d1c8;
+            border-radius: 6px;
+            padding: 12px;
+            max-height: 150px;
+            overflow-y: auto; 
+            box-sizing: border-box;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #1b2e24;
+        }
+
+        .checkbox-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+            accent-color: #27ae60; 
+        }
+
+        /* Gaya untuk paparan nilai slider */
+        .slider-value {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        input, select { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #c2d1c8; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            background-color: #ffffff;
+            color: #1b2e24;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #27ae60; 
+        }
+
+        /* Custom Styling khusus untuk Slider (Range) */
+        input[type="range"] {
+            padding: 0;
+            height: 8px;
+            background: #c2d1c8;
+            border: none;
+            outline: none;
+            border-radius: 5px;
+            cursor: pointer;
+            accent-color: #27ae60;
+        }
+        
+        .btn-container {
+            grid-column: span 2;
+            margin-top: 15px;
+        }
+
+        .btn { 
+            width: 100%; 
+            padding: 14px; 
+            background-color: #27ae60; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 16px; 
+            font-weight: bold;
+            cursor: pointer; 
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px rgba(39, 174, 96, 0.15);
+        }
+        
+        .btn:hover { 
+            background-color: #219653; 
+            box-shadow: 0 4px 12px rgba(33, 150, 83, 0.25);
+        }
+
+        .login-link {
+            grid-column: span 2;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #4a6154;
+            text-align: center;
+        }
+
+        .login-link a {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+
+        .login-link a:hover {
+            color: #1e3d2f;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            grid-column: span 2;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fde8e8; 
+            color: #e74c3c; 
+            border: 1px solid #f8b4b4;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* RESPONSIVE DESIGN (Media Query untuk Telefon Bimbit) */
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr; 
+            }
+            .input-group, .full-width, .section-divider, .btn-container, .login-link, .error-message {
+                grid-column: span 1;
+            }
+            .register-box {
+                padding: 25px 20px;
+            }
+            .checkbox-container[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand-container">
+            <img src="{{ url_for('static', filename='AICoReS_LOGO.png') }}" alt="AICoReS Logo" class="brand-logo-img">
+            <div class="brand-text">AICoReS</div>
+        </div>
+        <div class="nav-links">
+            <a href="/">Halaman Utama</a>
+            <a href="/login-page">Log Masuk</a>
+        </div>
+    </div>
+
+    <div class="register-container">
+        <div class="register-box">
+            <h2>Daftar Akaun Klien</h2>
+            <div class="sub-title">Sila lengkapkan profil maklumat peribadi dan keperluan sesi anda</div>
+            
+            <form action="/register-client-submit" method="POST" onsubmit="return validateForm()">
+                <div class="form-grid">
+                    
+                    <div class="section-divider">A. Maklumat Peribadi & Akaun</div>
+
+                    <div class="input-group">
+                        <label>Nama Penuh</label>
+                        <input type="text" name="fullname" placeholder="Nama penuh anda" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Jantina</label>
+                        <select name="gender" required>
+                            <option value="" disabled selected>Pilih Jantina</option>
+                            <option value="Lelaki">Lelaki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tarikh Lahir</label>
+                        <input type="date" name="dob" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Emel Klien</label>
+                        <input type="email" name="email" placeholder="contoh@gmail.com" required>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Nama Pengguna</label>
+                        <input type="text" name="username" placeholder="Cipta nama pengguna unik" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Kata Laluan</label>
+                        <div class="password-wrapper">
+                            <input type="password" name="password" id="password" placeholder="Cipta kata laluan" required>
+                            <i class="fa-solid fa-eye-slash toggle-password" onclick="togglePasswordVisibility('password', this)"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Sahkan Kata Laluan</label>
+                        <div class="password-wrapper">
+                            <input type="password" name="confirm_password" id="confirm_password" placeholder="Taip semula kata laluan" required>
+                            <i class="fa-solid fa-eye-slash toggle-password" onclick="togglePasswordVisibility('confirm_password', this)"></i>
+                        </div>
+                    </div>
+
+
+                    <div class="section-divider">B. Isu & Keperluan Sesi Kaunseling</div>
+
+                    <div class="input-group full-width">
+                        <label>Isu Permasalahan (Boleh pilih lebih dari satu)</label>
+                        <div class="checkbox-container">
+                            <label class="checkbox-item"><input type="checkbox" name="issue" value="Kebimbangan"> Kebimbangan</label>
+                            <label class="checkbox-item"><input type="checkbox" name="issue" value="Tekanan"> Tekanan</label>
+                            <label class="checkbox-item"><input type="checkbox" name="issue" value="Perkembangan Diri"> Perkembangan Diri</label>
+                            <label class="checkbox-item"><input type="checkbox" name="issue" value="Bimbingan Academic atau Kerjaya"> Bimbingan Akademik atau Kerjaya</label>
+                            <label class="checkbox-item"><input type="checkbox" name="issue" value="Kemurungan"> Kemurungan</label>
+                            <label class="checkbox-item"><input type="checkbox" name="issue" value="Trauma dan Penderaan"> Trauma dan Penderaan</label>
+                            <label class="checkbox-item"><input type="checkbox" name="issue" value="Masalah Hubungan"> Masalah Hubungan</label>
+                            <label class="checkbox-item"><input type="checkbox" name="issue" value="Harga Diri"> Harga Diri</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Sesi Pilihan (Boleh pilih lebih dari satu)</label>
+                        <div class="checkbox-container">
+                            <label class="checkbox-item"><input type="checkbox" name="session_type" value="Panggilan"> Panggilan</label>
+                            <label class="checkbox-item"><input type="checkbox" name="session_type" value="Panggilan Video"> Panggilan Video</label>
+                            <label class="checkbox-item"><input type="checkbox" name="session_type" value="Sembang (Chat)"> Sembang (Chat)</label>
+                            <label class="checkbox-item"><input type="checkbox" name="session_type" value="Bersemuka"> Bersemuka</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Bahasa Pilihan (Boleh pilih lebih dari satu)</label>
+                        <div class="checkbox-container">
+                            <label class="checkbox-item"><input type="checkbox" name="language" value="Bahasa Melayu"> Bahasa Melayu</label>
+                            <label class="checkbox-item"><input type="checkbox" name="language" value="Bahasa Inggeris"> Bahasa Inggeris</label>
+                            <label class="checkbox-item"><input type="checkbox" name="language" value="Bahasa Cina"> Bahasa Cina</label>
+                            <label class="checkbox-item"><input type="checkbox" name="language" value="Bahasa Tamil"> Bahasa Tamil</label>
+                        </div>
+                    </div>
+
+
+                    <div class="section-divider">
+                        C. Skor Keputusan Ujian DASS
+                        <a href="https://mits.moh.gov.my/Modules/Patient/public-dass/" target="_blank" class="info-tooltip">i</a>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Skor Tahap Kemurungan: <span id="depression-label" class="slider-value">Nombor 1: Normal</span></label>
+                        <input type="range" name="depression" min="1" max="5" value="1" oninput="updateSliderLabel('depression', this.value)">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Skor Tahap Kebimbangan: <span id="anxiety-label" class="slider-value">Nombor 1: Normal</span></label>
+                        <input type="range" name="anxiety" min="1" max="5" value="1" oninput="updateSliderLabel('anxiety', this.value)">
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Skor Tahap Tekanan: <span id="stress-label" class="slider-value">Nombor 1: Normal</span></label>
+                        <input type="range" name="stress" min="1" max="5" value="1" oninput="updateSliderLabel('stress', this.value)">
+                    </div>
+
+                    <div class="btn-container">
+                        <button type="submit" class="btn">Daftar Akaun Klien</button>
+                    </div>
+
+                    <div class="login-link">
+                        Sudah mempunyai akaun? <a href="/login-page">Log masuk di sini.</a>
+                    </div>
+
+                    {% with messages = get_flashed_messages() %}
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="error-message">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const dassLevels = {
+            1: "Nombor 1: Normal",
+            2: "Nombor 2: Ringan (Mild)",
+            3: "Nombor 3: Sederhana (Moderate)",
+            4: "Nombor 4: Teruk (Severe)",
+            5: "Nombor 5: Sangat Teruk (Extremely Severe)"
+        };
+
+        function updateSliderLabel(field, value) {
+            document.getElementById(field + '-label').innerText = dassLevels[value];
+        }
+
+        // FUNGSI JAVASCRIPT BARU: Mengawal visible/invisible password
+        function togglePasswordVisibility(inputId, icon) {
+            const passwordInput = document.getElementById(inputId);
+            
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                // Tukar kepada ikon mata terbuka
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            } else {
+                passwordInput.type = "password";
+                // Tukar kepada ikon mata tertutup/berpalang
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            }
+        }
+
+        function validateForm() {
+            var pass = document.getElementById("password").value;
+            var confirmPass = document.getElementById("confirm_password").value;
+
+            if (pass !== confirmPass) {
+                alert("Ralat: Kata laluan dan sahkan kata laluan tidak sepadan!");
+                return false; 
+            }
+
+            const issues = document.querySelectorAll('input[name="issue"]:checked');
+            const sessions = document.querySelectorAll('input[name="session_type"]:checked');
+            const languages = document.querySelectorAll('input[name="language"]:checked');
+
+            if (issues.length === 0) {
+                alert("Ralat: Sila pilih sekurang-kurangnya satu Isu Utama!");
+                return false;
+            }
+            if (sessions.length === 0) {
+                alert("Ralat: Sila pilih sekurang-kurangnya satu Kaedah Sesi!");
+                return false;
+            }
+            if (languages.length === 0) {
+                alert("Ralat: Sila pilih sekurang-kurangnya satu Bahasa Pilihan!");
+                return false;
+            }
+
+            return true; 
+        }
+    </script>
+
+</body>
+</html>

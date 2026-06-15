@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadangan Kaunselor - AICoReS</title>
+    <style>
+        /* Global Styles */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #e3ede7; 
+            margin: 0; 
+            padding: 0;
+            display: flex; 
+            flex-direction: column;
+            min-height: 100vh; 
+            color: #1b2e24;
+        }
+
+        /* NAVBAR KONSISTEN (AICoReS Theme) */
+        .navbar { 
+            background-color: #ffffff; 
+            color: #1e3d2f; 
+            padding: 15px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(30, 61, 47, 0.05); 
+        }
+        
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px; 
+        }
+
+        .brand-logo-img {
+            height: 40px; 
+            width: auto;  
+            border-radius: 4px; 
+        }
+        
+        .brand-text { 
+            font-size: 20px; 
+            font-weight: bold; 
+            margin: 0;
+            color: #1e3d2f; 
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px; 
+        }
+
+        .nav-links a { 
+            color: #4a6154; 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 5px 0; 
+            transition: color 0.2s ease, border-bottom 0.2s ease;
+            border-bottom: 2px solid transparent; 
+            cursor: pointer;
+        }
+        
+        .nav-links a:hover, .nav-links a.active { 
+            color: #1e3d2f; 
+            border-bottom: 2px solid #27ae60; 
+        }
+
+        /* Container Utama */
+        .main-container {
+            flex: 1;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .header-section {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #cbdcd0;
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .header-section h2 {
+            margin: 0 0 10px 0;
+            color: #1e3d2f;
+            font-size: 28px;
+        }
+
+        .header-section p {
+            margin: 0;
+            color: #4a6154;
+            font-size: 15px;
+        }
+
+        /* BUTANG LIHAT SIMPANAN (Konsisten dengan mod memuatkan) */
+        .btn-lihat-simpanan {
+            background-color: #1e3d2f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        .btn-lihat-simpanan:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-lihat-simpanan:active {
+            transform: scale(0.98);
+        }
+
+        .btn-lihat-simpanan:disabled {
+            background-color: #a4b0be;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Susunan Grid Kad Kaunselor */
+        .counselor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        /* Gaya Kad Kaunselor */
+        .counselor-card {
+            background-color: #f1f6f3;
+            border: 1px solid #d2e0d7;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(30, 61, 47, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .counselor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(30, 61, 47, 0.08);
+            border-color: #27ae60;
+        }
+
+        .counselor-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .counselor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e1ebe5;
+            padding-bottom: 12px;
+        }
+
+        .counselor-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3d2f;
+            margin: 0 0 5px 0;
+        }
+
+        .counselor-meta {
+            font-size: 13px;
+            color: #627d6e;
+            margin: 0;
+            text-transform: capitalize;
+        }
+
+        /* Badge Keserasian */
+        .badge {
+            background-color: #27ae60; 
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(39, 174, 96, 0.2);
+            white-space: nowrap;
+        }
+
+        .counselor-info-item {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #3b5245;
+        }
+
+        .counselor-info-item strong {
+            color: #1b2e24;
+        }
+
+        /* Butang Simpan Kaunselor */
+        .btn-simpan {
+            margin-top: 15px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+
+        .btn-simpan:hover {
+            background-color: #1e3d2f;
+        }
+
+        .btn-simpan.saved {
+            background-color: #a4b0be;
+            cursor: not-allowed;
+        }
+
+        /* Kotak Amaran Tiada Data */
+        .no-data-box {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 50px;
+            background-color: #f1f6f3;
+            border: 1px dashed #c2d1c8;
+            border-radius: 12px;
+            color: #627d6e;
+        }
+
+        /* =========================================================================
+           GAYA POP-UP MODAL (UNTUK MELIHAT SENARAI KAUNSELOR TERSIMPAN)
+           ========================================================================= */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(30, 61, 47, 0.4); 
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background-color: #f1f6f3;
+            margin: 8% auto; 
+            padding: 30px;
+            border: 1px solid #cbdcd0;
+            width: 90%;
+            max-width: 700px; 
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            color: #627d6e;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 20px;
+        }
+
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+
+        .modal h3 {
+            margin-top: 0;
+            color: #1e3d2f;
+            font-size: 22px;
+            border-bottom: 2px solid #cbdcd0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Senarai item tersimpan dalam bentuk list/kad kecil */
+        .saved-list-container {
+            max-height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-right: 5px;
+        }
+
+        .saved-item-card {
+            background: white;
+            border: 1px solid #d2e0d7;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .saved-item-card h4 {
+            margin: 0;
+            color: #27ae60;
+            font-size: 16px;
+        }
+
+        .saved-item-card p {
+            margin: 0;
+            font-size: 13.5px;
+            color: #4a6154;
+        }
+
+        .no-saved-msg {
+            text-align: center;
+            color: #627d6e;
+            padding: 30px;
+            font-style: italic;
+        }
+
+        /* =========================================================================
+           REKABENTUK KOMPONEN MAKLUM BALAS TERAMBANG (FLOATING FEEDBACK)
+           ========================================================================= */
+        .feedback-wrapper {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        /* Gelembung Sembang (Chat Bubble) */
+        .feedback-bubble {
+            background-color: #1e3d2f;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 20px;
+            border-bottom-right-radius: 2px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(30, 61, 47, 0.2);
+            cursor: pointer;
+            max-width: 220px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+
+        .feedback-bubble:hover {
+            background-color: #27ae60;
+            transform: scale(1.03);
+        }
+
+        /* Ikon Pensil Bulat */
+        .feedback-trigger-btn {
+            width: 50px;
+            height: 50px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .feedback-trigger-btn:hover {
+            background-color: #1e3d2f;
+            transform: scale(1.08) rotate(-10deg);
+        }
+
+        /* Kotak Panel Maklum Balas */
+        .feedback-box-panel {
+            display: none;
+            position: fixed;
+            bottom: 95px;
+            right: 30px;
+            width: 320px;
+            background-color: #ffffff;
+            border: 1px solid #cbdcd0;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(30, 61, 47, 0.15);
+            z-index: 1000;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .feedback-box-panel h4 {
+            margin: 0 0 12px 0;
+            color: #1e3d2f;
+            font-size: 15px;
+            border-bottom: 1px solid #e1ebe5;
+            padding-bottom: 8px;
+        }
+
+        .feedback-textarea {
+            width: 100%;
+            height: 90px;
+            border: 1px solid #c2d1c8;
+            border-radius: 6px;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            resize: none;
+            box-sizing: border-box;
+            background-color: #f9fbf9;
+            color: #1b2e24;
+        }
+
+        .feedback-textarea:focus {
+            outline: none;
+            border-color: #27ae60;
+            background-color: #ffffff;
+        }
+
+        .feedback-action-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-feedback-cancel {
+            background: none;
+            border: none;
+            color: #627d6e;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 6px 12px;
+        }
+
+        .btn-feedback-cancel:hover {
+            color: #e74c3c;
+        }
+
+        .btn-feedback-submit {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-feedback-submit:hover {
+            background-color: #1e3d2f;
+        }
+
+        .btn-feedback-submit:disabled {
+            background-color: #a4b0be;
+            cursor: not-allowed;
+        }
+
+        /* Animasi terapung lembut untuk chat bubble */
+        @keyframes floatAnimation {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand-container">
+            <img src="{{ url_for('static', filename='AICoReS_LOGO.png') }}" alt="AICoReS Logo" class="brand-logo-img">
+            <div class="brand-text">AICoReS</div>
+        </div>
+        <div class="nav-links">
+            <a href="/">Halaman Utama</a>
+            <a href="/klien-page" class="active">Padanan</a>
+            <a href="/profil-page">Profil</a>
+            <a href="/logout">Log Keluar</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="header-section">
+            <div class="header-text">
+                <h2>Padanan Senarai Kaunselor</h2>
+                <p>Sistem memaparkan senarai kaunselor yang telah ditapis melalui algoritma <strong>Rule-Based</strong> (jantina, bidang kepakaran, sesi, bahasa) dan juga mengikut nilai <strong>Euclidean Distance</strong> terkecil.</p>
+            </div>
+            <button class="btn-lihat-simpanan" onclick="bukaModalSimpanan(this)">
+                📋 Lihat Simpanan
+            </button>
+        </div>
+
+        <div class="counselor-grid">
+            {% if counselors %}
+                {% for kaunselor in counselors %}
+                <div class="counselor-card">
+                    <div class="counselor-body">
+                        <div class="counselor-header">
+                            <div>
+                                <h3 class="counselor-name">{{ kaunselor.name }}</h3>
+                                <p class="counselor-meta">ID: {{ kaunselor.id }} • Kaunselor {{ kaunselor.gender }}</p>
+                            </div>
+                            <span class="badge" title="Tahap keserasian profil profesional kaunselor dengan keperluan emosi anda">
+                                Keserasian: {{ kaunselor.match_percentage }}%
+                            </span>
+                        </div>
+                        
+                        <div class="counselor-info-item"><strong>Kepakaran:</strong> {{ kaunselor.issue }}</div>
+                        <div class="counselor-info-item"><strong>Bahasa Pilihan:</strong> {{ kaunselor.bahasa }}</div>
+                        <div class="counselor-info-item"><strong>Sesi Pilihan:</strong> {{ kaunselor.sesi }}</div>
+                        
+                        <button class="btn-simpan" onclick="simpanKaunselor('{{ kaunselor.name }}', this)">
+                            Simpan Kaunselor
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-data-box">
+                    <h3>Tiada kaunselor sepadan ditemui buat masa ini.</h3>
+                    <p>Sistem memerlukan padanan kriteria yang tepat bagi profil anda. Sila pastikan data pilihan <strong>jantina, kepakaran, sesi, dan bahasa</strong> pada profil anda telah dikemaskini dengan betul.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div id="simpananModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="tutupModalSimpanan()">&times;</span>
+            <h3>Senarai Kaunselor Pilihan Anda</h3>
+            <div id="savedListContainer" class="saved-list-container">
+                <p class="no-saved-msg">Memuatkan senarai tersimpan...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="feedback-wrapper" id="feedbackWrapper">
+        <div class="feedback-bubble" onclick="paparKotakMaklumBalas()">
+            Berpuas hati dengan cadangan tersebut? Berikan maklum balas!
+        </div>
+        <button class="feedback-trigger-btn" onclick="paparKotakMaklumBalas()" title="Berikan Maklum Balas">
+            ✏️
+        </button>
+    </div>
+
+    <div class="feedback-box-panel" id="feedbackBoxPanel">
+        <h4>Maklum Balas Cadangan AICoReS</h4>
+        <textarea id="txtMaklumBalas" class="feedback-textarea" placeholder="Tulis maklum balas anda di sini..."></textarea>
+        <div class="feedback-action-row">
+            <button class="btn-feedback-cancel" onclick="tutupKotakMaklumBalas()">Batal</button>
+            <button class="btn-feedback-submit" id="btnHantarFeedback" onclick="simpanMaklumBalas(this)">Simpan</button>
+        </div>
+    </div>
+
+    <script>
+        function simpanKaunselor(counselorName, buttonElement) {
+            buttonElement.innerText = "Menyimpan...";
+            buttonElement.disabled = true;
+
+            fetch('/simpan-kaunselor', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nama_kaunselor: counselorName })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    buttonElement.innerText = "Tersimpan";
+                    buttonElement.classList.add('saved');
+                    alert("Kaunselor " + counselorName + " berjaya disimpan!");
+                } else {
+                    buttonElement.innerText = "Simpan Kaunselor";
+                    buttonElement.disabled = false;
+                    alert("Ralat: " + data.message);
+                }
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                buttonElement.innerText = "Simpan Kaunselor";
+                buttonElement.disabled = false;
+                alert("Gagal menghubungi pelayan.");
+            });
+        }
+
+        function bukaModalSimpanan(buttonElement) {
+            const modal = document.getElementById("simpananModal");
+            const container = document.getElementById("savedListContainer");
+            
+            buttonElement.innerText = "🔄 Memuatkan...";
+            buttonElement.disabled = true;
+            container.innerHTML = '<p class="no-saved-msg">Kaunselor sedang dicari...</p>';
+
+            fetch('/ambil-kaunselor-tersimpan')
+            .then(response => response.json())
+            .then(res => {
+                buttonElement.innerText = "📋 Lihat Simpanan";
+                buttonElement.disabled = false;
+
+                if (res.status === 'success') {
+                    modal.style.display = "block";
+                    if (res.data.length === 0) {
+                        container.innerHTML = '<p class="no-saved-msg">Anda belum menyimpan mana-mana kaunselor lagi.</p>';
+                    } else {
+                        container.innerHTML = '';
+                        res.data.forEach(k => {
+                            const card = document.createElement('div');
+                            card.className = 'saved-item-card';
+                            card.innerHTML = `
+                                <h4>Nama: ${k.name} (${k.gender})</h4>
+                                <p><strong>ID:</strong> ${k.id}</p>
+                                <p><strong>Kepakaran:</strong> ${k.issue}</p>
+                                <p><strong>Bahasa:</strong> ${k.bahasa}</p>
+                                <p><strong>Kaedah Sesi:</strong> ${k.sesi}</p>
+                            `;
+                            container.appendChild(card);
+                        });
+                    }
+                } else {
+                    container.innerHTML = `<p class="no-saved-msg" style="color: #e74c3c;">Ralat: ${res.message}</p>`;
+                    modal.style.display = "block";
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                buttonElement.innerText = "📋 Lihat Simpanan";
+                buttonElement.disabled = false;
+                container.innerHTML = '<p class="no-saved-msg" style="color: #e74c3c;">Gagal memuatkan data dari pangkalan data.</p>';
+                modal.style.display = "block";
+            });
+        }
+
+        function tutupModalSimpanan() {
+            document.getElementById("simpananModal").style.display = "none";
+        }
+
+        // =========================================================================
+        // JAVASCRIPT LOGIK UNTUK FUNGSI MAKLUM BALAS
+        // =========================================================================
+        function paparKotakMaklumBalas() {
+            document.getElementById("feedbackBoxPanel").style.display = "block";
+            document.getElementById("feedbackWrapper").style.display = "none"; // Sembunyikan bubble sementara menaip
+            document.getElementById("txtMaklumBalas").focus();
+        }
+
+        function tutupKotakMaklumBalas() {
+            document.getElementById("feedbackBoxPanel").style.display = "none";
+            document.getElementById("feedbackWrapper").style.display = "flex"; // Paparkan semula bubble terambang
+        }
+
+        function simpanMaklumBalas(buttonElement) {
+            const mesej = document.getElementById("txtMaklumBalas").value.trim();
+            
+            if (mesej === "") {
+                alert("Sila isi maklum balas anda terlebih dahulu sebelum menyimpan.");
+                return;
+            }
+
+            buttonElement.innerText = "Menyimpan...";
+            buttonElement.disabled = true;
+
+            // Hantar data ke Flask Backend via POST request
+            fetch('/simpan-maklum-balas', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ maklum_balas: mesej })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert("Maklum balas anda berjaya disimpan! Terima kasih.");
+                    document.getElementById("txtMaklumBalas").value = ""; // Kosongkan kotak teks
+                    tutupKotakMaklumBalas();
+                } else {
+                    alert("Ralat: " + data.message);
+                }
+                buttonElement.innerText = "Simpan";
+                buttonElement.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Gagal menghubungi pelayan.");
+                buttonElement.innerText = "Simpan";
+                buttonElement.disabled = false;
+            });
+        }
+
+        // Pengurusan penutupan modal & panel apabila klik kawasan luar
+        window.onclick = function(event) {
+            const modal = document.getElementById("simpananModal");
+            const panel = document.getElementById("feedbackBoxPanel");
+            const wrapper = document.getElementById("feedbackWrapper");
+            
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
